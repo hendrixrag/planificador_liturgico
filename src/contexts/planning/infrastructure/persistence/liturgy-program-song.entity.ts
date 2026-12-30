@@ -6,12 +6,12 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { LiturgicalCategory } from '../../shared/domain/constants/liturgical-categories.constant';
-import { SongEntity } from '../../contexts/repertoire/infrastructure/persistence/song.entity';
-import { LiturgyProgram } from './liturgy-program.entity';
+import { LiturgicalCategory } from '../../../../shared/domain/constants/liturgical-categories.constant';
+import { SongEntity } from '../../../repertoire/infrastructure/persistence/song.entity';
+import { LiturgyProgramEntity } from './liturgy-program.entity';
 
 @Entity('liturgy_program_songs')
-export class LiturgyProgramSong {
+export class LiturgyProgramSongEntity {
   @ApiProperty({ example: 1 })
   @PrimaryGeneratedColumn()
   id: number;
@@ -28,10 +28,7 @@ export class LiturgyProgramSong {
     example: LiturgicalCategory.ENTRY,
     description: 'Momento litúrgico donde se usará el canto',
   })
-  @Column({
-    type: 'enum',
-    enum: LiturgicalCategory,
-  })
+  @Column({ type: 'enum', enum: LiturgicalCategory })
   category: LiturgicalCategory;
 
   @ApiProperty({ example: 3 })
@@ -43,8 +40,8 @@ export class LiturgyProgramSong {
   @JoinColumn({ name: 'songId' })
   song: SongEntity;
 
-  @ManyToOne(() => LiturgyProgram, (program) => program.songs, {
+  @ManyToOne(() => LiturgyProgramEntity, (program) => program.songs, {
     onDelete: 'CASCADE',
   })
-  liturgyProgram: LiturgyProgram;
+  liturgyProgram: LiturgyProgramEntity;
 }

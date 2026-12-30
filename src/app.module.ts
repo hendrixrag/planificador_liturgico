@@ -4,7 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { RepertoireModule } from './contexts/repertoire/repertoire.module';
-import { LiturgyProgramsModule } from './liturgy-programs/liturgy-programs.module';
+import { PlanningModule } from './contexts/planning/planning.module';
 
 const dbPort = Number.parseInt(process.env.DB_PORT ?? '5432', 10);
 
@@ -24,7 +24,7 @@ const dbPort = Number.parseInt(process.env.DB_PORT ?? '5432', 10);
       synchronize: true, // ⚠️ Solo en desarrollo: crea las tablas automáticamente
     }),
     RepertoireModule,
-    LiturgyProgramsModule,
+    PlanningModule,
   ],
   controllers: [AppController],
   providers: [AppService],
