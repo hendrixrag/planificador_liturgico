@@ -9,7 +9,7 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
-import { LiturgicalCategory } from '../../common/constants/liturgical-categories.constant';
+import { LiturgicalCategory } from '../../shared/domain/constants/liturgical-categories.constant';
 
 export class CreateLiturgyProgramSongDto {
   @ApiProperty({ example: 10 })

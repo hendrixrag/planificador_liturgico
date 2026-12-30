@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { SongsModule } from './songs/songs.module';
+import { RepertoireModule } from './contexts/repertoire/repertoire.module';
 import { LiturgyProgramsModule } from './liturgy-programs/liturgy-programs.module';
 
 const dbPort = Number.parseInt(process.env.DB_PORT ?? '5432', 10);
@@ -23,7 +23,7 @@ const dbPort = Number.parseInt(process.env.DB_PORT ?? '5432', 10);
       autoLoadEntities: true, // 🔍 Busca automáticamente tus archivos .entity.ts
       synchronize: true, // ⚠️ Solo en desarrollo: crea las tablas automáticamente
     }),
-    SongsModule,
+    RepertoireModule,
     LiturgyProgramsModule,
   ],
   controllers: [AppController],

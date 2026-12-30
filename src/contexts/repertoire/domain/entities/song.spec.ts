@@ -1,4 +1,6 @@
 import { DomainError } from '../../../../shared/domain/errors/domain-error';
+import { LiturgicalCategory } from '../../../../shared/domain/constants/liturgical-categories.constant';
+import { LiturgicalSeason } from '../../../../shared/domain/constants/liturgical-seasons.constant';
 import { Bpm } from '../value-objects/bpm.value-object';
 import { Lyrics } from '../value-objects/lyrics.value-object';
 import { MusicalKey } from '../value-objects/musical-key.value-object';
@@ -10,6 +12,8 @@ describe('Song (Aggregate)', () => {
     title: new SongTitle('Santo, Santo, Santo'),
     lyrics: new Lyrics('Santo, Santo, Santo es el Señor del universo...'),
     key: new MusicalKey('C'),
+    category: [LiturgicalCategory.HOLY],
+    liturgicalSeason: [LiturgicalSeason.ORDINARY_TIME],
   });
 
   it('crea un canto nuevo sin id y activo por defecto', () => {
@@ -39,6 +43,54 @@ describe('Song (Aggregate)', () => {
     const song = Song.create({ ...buildProps(), bpm: new Bpm(74) });
 
     expect(song.bpm?.value).toBe(74);
+  });
+
+  it('guarda las categorías litúrgicas como una copia inmutable', () => {
+    const props = buildProps();
+    const song = Song.create(props);
+
+    props.category.push(LiturgicalCategory.ENTRY);
+
+    expect(song.category).toEqual([LiturgicalCategory.HOLY]);
+  });
+
+  it('lanza DomainError si no tiene categorías litúrgicas', () => {
+    expect(() => Song.create({ ...buildProps(), category: [] })).toThrow(
+      DomainError,
+    );
+  });
+
+  it('lanza DomainError si no tiene tiempos litúrgicos', () => {
+    expect(() =>
+      Song.create({ ...buildProps(), liturgicalSeason: [] }),
+    ).toThrow(DomainError);
+  });
+
+  it('lanza DomainError con una categoría inválida', () => {
+    expect(() =>
+      Song.create({
+        ...buildProps(),
+        category: ['Inexistente' as LiturgicalCategory],
+      }),
+    ).toThrow(DomainError);
+  });
+
+  it('cambia la categoría con un método de negocio', () => {
+    const song = Song.create(buildProps());
+
+    song.changeCategory([LiturgicalCategory.ENTRY]);
+
+    expect(song.category).toEqual([LiturgicalCategory.ENTRY]);
+  });
+
+  it('expone primitivas para la capa HTTP', () => {
+    const primitives = Song.create(buildProps()).toPrimitives();
+
+    expect(primitives.id).toBeNull();
+    expect(primitives.title).toBe('Santo, Santo, Santo');
+    expect(primitives.key).toBe('C');
+    expect(primitives.category).toEqual([LiturgicalCategory.HOLY]);
+    expect(primitives.isActive).toBe(true);
   });
 
   it('desactiva un canto activo', () => {

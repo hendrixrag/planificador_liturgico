@@ -1,15 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../app.module';
-import { SongsService } from '../songs/songs.service';
-import { LiturgicalCategory } from '../common/constants/liturgical-categories.constant';
-import { LiturgicalSeason } from '../common/constants/liturgical-seasons.constant';
+import { CreateSongUseCase } from '../contexts/repertoire/application/use-cases/create-song.use-case';
+import { LiturgicalCategory } from '../shared/domain/constants/liturgical-categories.constant';
+import { LiturgicalSeason } from '../shared/domain/constants/liturgical-seasons.constant';
 
 async function bootstrap() {
   // Creamos el contexto de la aplicación, pero sin escuchar en ningún puerto (solo para acceder a los servicios)
   const app = await NestFactory.createApplicationContext(AppModule);
 
-  // Obtenemos la instancia del servicio de canciones
-  const songsService = app.get(SongsService);
+  // Obtenemos el caso de uso de creación de canciones
+  const createSong = app.get(CreateSongUseCase);
 
   const testSongs = [
     {
@@ -114,9 +114,9 @@ async function bootstrap() {
 
   console.log('🌱 Iniciando la carga de datos (Seeding)...');
 
-  // Insertar cada canción utilizando el servicio
+  // Insertar cada canción utilizando el caso de uso
   for (const song of testSongs) {
-    await songsService.create(song);
+    await createSong.execute(song);
     console.log(`✅ Canción insertada: ${song.title}`);
   }
 

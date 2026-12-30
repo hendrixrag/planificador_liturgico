@@ -1,14 +1,20 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { LiturgicalCategory } from '../../common/constants/liturgical-categories.constant';
-import { LiturgicalSeason } from '../../common/constants/liturgical-seasons.constant';
+import { LiturgicalCategory } from '../../../../shared/domain/constants/liturgical-categories.constant';
+import { LiturgicalSeason } from '../../../../shared/domain/constants/liturgical-seasons.constant';
 import {
   MUSICAL_KEYS,
-  type MusicalKey,
-} from '../../common/constants/musical-keys.constant';
+  type MusicalKeyValue,
+} from '../../domain/value-objects/musical-key.value-object';
 
-@Entity('songs') // Nombre de la tabla en Postgres
-export class Song {
+/**
+ * Entidad de persistencia (adaptador de INFRAESTRUCTURA).
+ *
+ * NO es el agregado del dominio: es una clase anémica con decoradores de
+ * TypeORM/Swagger. El `SongMapper` la traduce al agregado `Song` y viceversa.
+ */
+@Entity('songs')
+export class SongEntity {
   @ApiProperty({ example: 1 })
   @PrimaryGeneratedColumn()
   id: number;
@@ -29,7 +35,7 @@ export class Song {
     enum: [...MUSICAL_KEYS],
     default: 'C',
   })
-  key: MusicalKey;
+  key: MusicalKeyValue;
 
   @ApiProperty({
     enum: LiturgicalCategory,
@@ -59,7 +65,7 @@ export class Song {
 
   @ApiPropertyOptional({ example: 72, nullable: true })
   @Column({ type: 'int', nullable: true })
-  bpm: number | null; // ⏱️ El tempo del canto
+  bpm: number | null;
 
   @ApiProperty({ example: true })
   @Column({ default: true })

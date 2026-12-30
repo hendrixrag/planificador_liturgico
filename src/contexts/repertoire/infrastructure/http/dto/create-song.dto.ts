@@ -11,10 +11,10 @@ import {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   MUSICAL_KEYS,
-  type MusicalKey,
-} from '../../common/constants/musical-keys.constant';
-import { LiturgicalCategory } from '../../common/constants/liturgical-categories.constant';
-import { LiturgicalSeason } from '../../common/constants/liturgical-seasons.constant';
+  type MusicalKeyValue,
+} from '../../../domain/value-objects/musical-key.value-object';
+import { LiturgicalCategory } from '../../../../../shared/domain/constants/liturgical-categories.constant';
+import { LiturgicalSeason } from '../../../../../shared/domain/constants/liturgical-seasons.constant';
 
 export class CreateSongDto {
   @ApiProperty({
@@ -40,7 +40,7 @@ export class CreateSongDto {
   @IsString()
   @IsOptional()
   @IsIn(MUSICAL_KEYS)
-  key?: MusicalKey;
+  key?: MusicalKeyValue;
 
   @ApiPropertyOptional({
     example: 74,

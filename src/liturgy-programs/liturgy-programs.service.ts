@@ -1,8 +1,8 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
-import { LITURGICAL_CATEGORIES } from '../common/constants/liturgical-categories.constant';
-import { Song } from '../songs/entities/song.entity';
+import { LITURGICAL_CATEGORIES } from '../shared/domain/constants/liturgical-categories.constant';
+import { SongEntity } from '../contexts/repertoire/infrastructure/persistence/song.entity';
 import {
   CreateLiturgyProgramDto,
   CreateLiturgyProgramSongDto,
@@ -15,8 +15,8 @@ export class LiturgyProgramsService {
   constructor(
     @InjectRepository(LiturgyProgram)
     private readonly liturgyProgramRepository: Repository<LiturgyProgram>,
-    @InjectRepository(Song)
-    private readonly songRepository: Repository<Song>,
+    @InjectRepository(SongEntity)
+    private readonly songRepository: Repository<SongEntity>,
   ) {}
 
   async create(createDto: CreateLiturgyProgramDto): Promise<LiturgyProgram> {
@@ -62,7 +62,7 @@ export class LiturgyProgramsService {
 
   private async getSongsMap(
     songsInput: CreateLiturgyProgramSongDto[],
-  ): Promise<Map<number, Song>> {
+  ): Promise<Map<number, SongEntity>> {
     const songIds = songsInput.map((song) => song.songId);
     const uniqueSongIds = [...new Set(songIds)];
 
